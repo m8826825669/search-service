@@ -1,0 +1,31 @@
+server:
+  port: 8086
+
+spring:
+  main:
+     lazy-initialization: true
+  application:
+    name: search-service
+  threads:
+    virtual:
+      enabled: true
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: search-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+
+  elasticsearch:
+    uris: http://localhost:9200
+
+jwt:
+  secret: VGhpc0lzQVZlcnlMb25nU2VjcmV0S2V5Rm9yRG9jdG9yRmluZGVyUGxhdGZvcm1UaGF0SXNBdExlYXN0MjU2Qml0c0xvbmc=   # SAME as auth-service
+
+logging:
+  level:
+    com.doctorfinder.search: DEBUG
